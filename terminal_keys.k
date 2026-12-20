@@ -1,7 +1,7 @@
 namespace terminal_keys;
 
 import std;
-import .internal.core;
+import .internal.terminal_keys_core;
 
 struct KeyEvent {
     ok:       bool = false,
@@ -31,7 +31,7 @@ fn decode_key(raw: const u8[:]) -> KeyEvent {
         if raw[1] != 91 {
             return KeyEvent { ok: false, rc: 3, .. };
         }
-        let code = core::decode_csi_arrow(raw[2]);
+        let code = terminal_keys_core::decode_csi_arrow(raw[2]);
         if code == 0 {
             return KeyEvent { ok: false, rc: 3, .. };
         }

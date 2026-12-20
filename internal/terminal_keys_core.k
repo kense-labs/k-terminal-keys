@@ -1,4 +1,4 @@
-namespace core;
+namespace terminal_keys_core;
 
 // key_code: 1..127 ascii, 1001=Up, 1002=Down, 1003=Right, 1004=Left
 fn decode_csi_arrow(b: u8) -> i64 {
