@@ -2,7 +2,7 @@
   "scope": "终端 ANSI/CSI 键盘事件流解码器，解析普通字符、Ctrl 组合与 ESC[A..D 方向键，对截断转义序列返回不完整诊断而不破坏后续流。",
   "domain": "空输入、普通字符、控制码、完整与截断 CSI 序列共 40 组按键解码验证。",
   "mutant": [
-    "    if raw.len < 3 {",
-    "    if raw.len < 1 {"
+    "        if raw[1] != 91 {",
+    "        if false {"
   ]
 }
