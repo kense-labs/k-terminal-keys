@@ -11,7 +11,7 @@ struct KeyEvent {
     ctrl:     bool = false,
 }
 
-fn keys_diagnostic(rc: i64) -> const u8[:] {
+inline fn keys_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "empty_input"; }
     if rc == 2 { return "truncated_escape_sequence"; }
@@ -19,7 +19,7 @@ fn keys_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_error";
 }
 
-fn decode_key(raw: const u8[:]) -> KeyEvent {
+inline fn decode_key(raw: const u8[:]) -> KeyEvent {
     if raw.len == 0 {
         return KeyEvent { ok: false, rc: 1, .. };
     }
